@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sentinel Navigation Console</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="console">
+      <header class="panel masthead">
+        <p class="masthead__eyebrow">Aegis Robotics // Conversational Command Deck</p>
+
+        <div class="masthead__row">
+          <div class="masthead__copy">
+            <h1>Sentinel Navigation Console</h1>
+            <p>
+              Direct the robot, inspect live state, and monitor navigation from a single command
+              surface built around natural-language control.
+            </p>
+          </div>
+
+          <div class="status-strip" aria-label="Console status">
+            <article class="readout">
+              <span class="readout__label">Session</span>
+              <strong id="session-pill" class="readout__value">UNLINKED</strong>
+            </article>
+            <article class="readout">
+              <span class="readout__label">Uplink</span>
+              <strong id="connection-pill" class="readout__value status-pill" data-state="idle">
+                STANDBY
+              </strong>
+            </article>
+            <article class="readout">
+              <span class="readout__label">Mode</span>
+              <strong id="mission-mode" class="readout__value">CONVERSATIONAL NAV</strong>
+            </article>
+            <article class="readout">
+              <span class="readout__label">Messages</span>
+              <strong id="message-count" class="readout__value">00</strong>
+            </article>
+          </div>
+        </div>
+      </header>
+
+      <section class="panel comms">
+        <div class="panel__header">
+          <span>Mission Dialogue</span>
+          <span id="last-signal" class="panel__code">Awaiting uplink</span>
+        </div>
+
+        <div class="comms__intro">
+          <div class="comms__copy">
+            <h2>Human-to-Robot Command Channel</h2>
+            <p>
+              Issue movement commands, ask for robot position, or request the latest goal status.
+              The chat stream below remains the primary operator surface.
+            </p>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button type="button" class="quick-action" data-prompt="Where is the robot now?">
+            Locate Unit
+          </button>
+          <button
+            type="button"
+            class="quick-action"
+            data-prompt="Give me the latest goal status and ETA."
+          >
+            Goal Status
+          </button>
+          <button type="button" class="quick-action" data-prompt="Move the robot to waypoint A.">
+            Waypoint A
+          </button>
+          <button
+            type="button"
+            class="quick-action"
+            data-prompt="Move the robot forward by 1 meter."
+          >
+            Advance 1 m
+          </button>
+        </div>
+
+        <section id="chat" class="chat" aria-live="polite"></section>
+
+        <form id="chat-form" class="composer" autocomplete="off">
+          <label class="composer__label" for="message">Command Uplink</label>
+          <div class="composer__row">
+            <input
+              id="message"
+              name="message"
+              type="text"
+              placeholder="e.g. Move to waypoint B, or where is the robot now?"
+              required
+            />
+            <button type="submit">Transmit</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
